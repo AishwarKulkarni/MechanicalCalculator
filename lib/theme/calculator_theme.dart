@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 class CalculatorTheme extends ThemeExtension<CalculatorTheme> {
+  final Color scaffoldBgColor;
   final Color displayBgColor;
   final Color displayTextColor;
   final Color keypadBgColor;
@@ -10,8 +11,11 @@ class CalculatorTheme extends ThemeExtension<CalculatorTheme> {
   final Color clearKeyColor;
   final Color evaluateKeyColor;
   final Color scientificTrayBgColor;
+  final Color lightShadow;
+  final Color darkShadow;
 
   const CalculatorTheme({
+    required this.scaffoldBgColor,
     required this.displayBgColor,
     required this.displayTextColor,
     required this.keypadBgColor,
@@ -21,10 +25,13 @@ class CalculatorTheme extends ThemeExtension<CalculatorTheme> {
     required this.clearKeyColor,
     required this.evaluateKeyColor,
     required this.scientificTrayBgColor,
+    required this.lightShadow,
+    required this.darkShadow,
   });
 
   @override
   CalculatorTheme copyWith({
+    Color? scaffoldBgColor,
     Color? displayBgColor,
     Color? displayTextColor,
     Color? keypadBgColor,
@@ -34,8 +41,11 @@ class CalculatorTheme extends ThemeExtension<CalculatorTheme> {
     Color? clearKeyColor,
     Color? evaluateKeyColor,
     Color? scientificTrayBgColor,
+    Color? lightShadow,
+    Color? darkShadow,
   }) {
     return CalculatorTheme(
+      scaffoldBgColor: scaffoldBgColor ?? this.scaffoldBgColor,
       displayBgColor: displayBgColor ?? this.displayBgColor,
       displayTextColor: displayTextColor ?? this.displayTextColor,
       keypadBgColor: keypadBgColor ?? this.keypadBgColor,
@@ -45,15 +55,16 @@ class CalculatorTheme extends ThemeExtension<CalculatorTheme> {
       clearKeyColor: clearKeyColor ?? this.clearKeyColor,
       evaluateKeyColor: evaluateKeyColor ?? this.evaluateKeyColor,
       scientificTrayBgColor: scientificTrayBgColor ?? this.scientificTrayBgColor,
+      lightShadow: lightShadow ?? this.lightShadow,
+      darkShadow: darkShadow ?? this.darkShadow,
     );
   }
 
   @override
   CalculatorTheme lerp(ThemeExtension<CalculatorTheme>? other, double t) {
-    if (other is! CalculatorTheme) {
-      return this;
-    }
+    if (other is! CalculatorTheme) return this;
     return CalculatorTheme(
+      scaffoldBgColor: Color.lerp(scaffoldBgColor, other.scaffoldBgColor, t)!,
       displayBgColor: Color.lerp(displayBgColor, other.displayBgColor, t)!,
       displayTextColor: Color.lerp(displayTextColor, other.displayTextColor, t)!,
       keypadBgColor: Color.lerp(keypadBgColor, other.keypadBgColor, t)!,
@@ -63,30 +74,38 @@ class CalculatorTheme extends ThemeExtension<CalculatorTheme> {
       clearKeyColor: Color.lerp(clearKeyColor, other.clearKeyColor, t)!,
       evaluateKeyColor: Color.lerp(evaluateKeyColor, other.evaluateKeyColor, t)!,
       scientificTrayBgColor: Color.lerp(scientificTrayBgColor, other.scientificTrayBgColor, t)!,
+      lightShadow: Color.lerp(lightShadow, other.lightShadow, t)!,
+      darkShadow: Color.lerp(darkShadow, other.darkShadow, t)!,
     );
   }
 
   static const CalculatorTheme light = CalculatorTheme(
-    displayBgColor: Color(0xFF9EAC8E),
-    displayTextColor: Color(0xFF2B3A22),
-    keypadBgColor: Color(0xFFD4CBB3),
-    defaultKeyColor: Color(0xFFEBE5D9),
-    defaultKeyTextColor: Color(0xFF333333),
-    operatorKeyColor: Color(0xFFE0E0E0), 
-    clearKeyColor: Color(0xFFD67D7D),
-    evaluateKeyColor: Color(0xFF7DADD6),
-    scientificTrayBgColor: Color(0x1F000000), // Colors.black12
+    scaffoldBgColor: Color(0xFFE0E5EC),
+    displayBgColor: Color(0xFF8AAF7E),
+    displayTextColor: Color(0xFF1C3A1A),
+    keypadBgColor: Color(0xFFE0E5EC),
+    defaultKeyColor: Color(0xFFE0E5EC),
+    defaultKeyTextColor: Color(0xFF2C3E50),
+    operatorKeyColor: Color(0xFFE0E5EC),
+    clearKeyColor: Color(0xFFE57373),
+    evaluateKeyColor: Color(0xFF5B8DEF),
+    scientificTrayBgColor: Color(0x18000000),
+    lightShadow: Color(0xFFFFFFFF),
+    darkShadow: Color(0xFFA3B1C6),
   );
 
   static const CalculatorTheme dark = CalculatorTheme(
-    displayBgColor: Color(0xFF232528),
-    displayTextColor: Color(0xFFE2E8F0),
-    keypadBgColor: Color(0xFF1A1A1A),
-    defaultKeyColor: Color(0xFF2D2D2D),
-    defaultKeyTextColor: Color(0xFFE0E0E0),
-    operatorKeyColor: Color(0xFF3D3D3D),
-    clearKeyColor: Color(0xFF8B4545),
-    evaluateKeyColor: Color(0xFF4A6B8C),
-    scientificTrayBgColor: Color(0x1FFFFFFF), // Colors.white12
+    scaffoldBgColor: Color(0xFF1E2128),
+    displayBgColor: Color(0xFF6A9E60),
+    displayTextColor: Color(0xFF0F2410),
+    keypadBgColor: Color(0xFF1E2128),
+    defaultKeyColor: Color(0xFF1E2128),
+    defaultKeyTextColor: Color(0xFFCDD5E0),
+    operatorKeyColor: Color(0xFF1E2128),
+    clearKeyColor: Color(0xFFB04040),
+    evaluateKeyColor: Color(0xFF3A6BC9),
+    scientificTrayBgColor: Color(0x18FFFFFF),
+    lightShadow: Color(0xFF2A2F3A),
+    darkShadow: Color(0xFF12151A),
   );
 }

@@ -28,19 +28,19 @@ class MechanicalCalculatorApp extends StatelessWidget {
       title: 'Mechanical Calculator',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFFEBE5D9)),
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFFE0E5EC)),
         useMaterial3: true,
         extensions: const [CalculatorTheme.light],
       ),
       darkTheme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFFEBE5D9),
+          seedColor: const Color(0xFF1E2128),
           brightness: Brightness.dark,
         ),
         useMaterial3: true,
         extensions: const [CalculatorTheme.dark],
       ),
-      themeMode: ThemeMode.system,
+      themeMode: ThemeMode.dark,
       home: const CalculatorScreen(),
     );
   }
