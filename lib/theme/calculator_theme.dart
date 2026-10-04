@@ -54,7 +54,8 @@ class CalculatorTheme extends ThemeExtension<CalculatorTheme> {
       operatorKeyColor: operatorKeyColor ?? this.operatorKeyColor,
       clearKeyColor: clearKeyColor ?? this.clearKeyColor,
       evaluateKeyColor: evaluateKeyColor ?? this.evaluateKeyColor,
-      scientificTrayBgColor: scientificTrayBgColor ?? this.scientificTrayBgColor,
+      scientificTrayBgColor:
+          scientificTrayBgColor ?? this.scientificTrayBgColor,
       lightShadow: lightShadow ?? this.lightShadow,
       darkShadow: darkShadow ?? this.darkShadow,
     );
@@ -66,14 +67,34 @@ class CalculatorTheme extends ThemeExtension<CalculatorTheme> {
     return CalculatorTheme(
       scaffoldBgColor: Color.lerp(scaffoldBgColor, other.scaffoldBgColor, t)!,
       displayBgColor: Color.lerp(displayBgColor, other.displayBgColor, t)!,
-      displayTextColor: Color.lerp(displayTextColor, other.displayTextColor, t)!,
+      displayTextColor: Color.lerp(
+        displayTextColor,
+        other.displayTextColor,
+        t,
+      )!,
       keypadBgColor: Color.lerp(keypadBgColor, other.keypadBgColor, t)!,
       defaultKeyColor: Color.lerp(defaultKeyColor, other.defaultKeyColor, t)!,
-      defaultKeyTextColor: Color.lerp(defaultKeyTextColor, other.defaultKeyTextColor, t)!,
-      operatorKeyColor: Color.lerp(operatorKeyColor, other.operatorKeyColor, t)!,
+      defaultKeyTextColor: Color.lerp(
+        defaultKeyTextColor,
+        other.defaultKeyTextColor,
+        t,
+      )!,
+      operatorKeyColor: Color.lerp(
+        operatorKeyColor,
+        other.operatorKeyColor,
+        t,
+      )!,
       clearKeyColor: Color.lerp(clearKeyColor, other.clearKeyColor, t)!,
-      evaluateKeyColor: Color.lerp(evaluateKeyColor, other.evaluateKeyColor, t)!,
-      scientificTrayBgColor: Color.lerp(scientificTrayBgColor, other.scientificTrayBgColor, t)!,
+      evaluateKeyColor: Color.lerp(
+        evaluateKeyColor,
+        other.evaluateKeyColor,
+        t,
+      )!,
+      scientificTrayBgColor: Color.lerp(
+        scientificTrayBgColor,
+        other.scientificTrayBgColor,
+        t,
+      )!,
       lightShadow: Color.lerp(lightShadow, other.lightShadow, t)!,
       darkShadow: Color.lerp(darkShadow, other.darkShadow, t)!,
     );

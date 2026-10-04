@@ -40,7 +40,7 @@ class MechanicalCalculatorApp extends StatelessWidget {
         useMaterial3: true,
         extensions: const [CalculatorTheme.dark],
       ),
-      themeMode: ThemeMode.dark,
+      themeMode: ThemeMode.light,
       home: const CalculatorScreen(),
     );
   }

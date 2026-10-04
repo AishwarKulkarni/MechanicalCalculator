@@ -3,6 +3,7 @@ import 'package:mechenical_calculator/calculator_logic.dart';
 import 'package:mechenical_calculator/widgets/mechanical_key.dart';
 import 'package:mechenical_calculator/theme/calculator_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:auto_size_text/auto_size_text.dart';
 
 class CalculatorScreen extends StatefulWidget {
   const CalculatorScreen({super.key});
@@ -13,28 +14,6 @@ class CalculatorScreen extends StatefulWidget {
 
 class _CalculatorScreenState extends State<CalculatorScreen> {
   final CalculatorLogic _logic = CalculatorLogic();
-  // bool _isExpanded = false;
-  // late AnimationController _expandController;
-  // late Animation<double> _expandAnimation;
-
-  // @override
-  // void initState() {
-  //   super.initState();
-  //   _expandController = AnimationController(
-  //     vsync: this,
-  //     duration: const Duration(milliseconds: 300),
-  //   );
-  //   _expandAnimation = CurvedAnimation(
-  //     parent: _expandController,
-  //     curve: Curves.easeInOut,
-  //   );
-  // }
-
-  // @override
-  // void dispose() {
-  //   _expandController.dispose();
-  //   super.dispose();
-  // }
 
   void _onKeyPress(String value) {
     setState(() {
@@ -60,30 +39,109 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
     });
   }
 
-  // void _toggleExpand() {
-  //   setState(() {
-  //     _isExpanded = !_isExpanded;
-  //     if (_isExpanded) {
-  //       _expandController.forward();
-  //     } else {
-  //       _expandController.reverse();
-  //     }
-  //   });
-  // }
-
   @override
   Widget build(BuildContext context) {
     final theme =
         Theme.of(context).extension<CalculatorTheme>() ?? CalculatorTheme.light;
     return Scaffold(
       backgroundColor: theme.scaffoldBgColor,
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        leading: Builder(
+          builder: (context) {
+            return IconButton(
+              icon: Icon(Icons.menu, color: theme.displayTextColor),
+              onPressed: () => Scaffold.of(context).openDrawer(),
+            );
+          },
+        ),
+      ),
+      drawer: Drawer(
+        backgroundColor: theme.scaffoldBgColor,
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            DrawerHeader(
+              decoration: BoxDecoration(
+                color: theme.keypadBgColor,
+                border: Border(
+                  bottom: BorderSide(color: theme.darkShadow, width: 2),
+                ),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  Icon(
+                    Icons.calculate_outlined,
+                    size: 48,
+                    color: theme.operatorKeyColor,
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    'Mechanical Calc',
+                    style: GoogleFonts.vt323(
+                      textStyle: TextStyle(
+                        color: theme.displayTextColor,
+                        fontSize: 28,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 1.0,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            ListTile(
+              leading: Icon(Icons.history, color: theme.displayTextColor),
+              title: Text(
+                'History',
+                style: TextStyle(
+                  color: theme.displayTextColor,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+              onTap: () {
+                Navigator.pop(context);
+              },
+            ),
+            ListTile(
+              leading: Icon(Icons.settings, color: theme.displayTextColor),
+              title: Text(
+                'Settings',
+                style: TextStyle(
+                  color: theme.displayTextColor,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+              onTap: () {
+                Navigator.pop(context);
+              },
+            ),
+            ListTile(
+              leading: Icon(Icons.info_outline, color: theme.displayTextColor),
+              title: Text(
+                'About',
+                style: TextStyle(
+                  color: theme.displayTextColor,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+              onTap: () {
+                Navigator.pop(context);
+              },
+            ),
+          ],
+        ),
+      ),
       body: SafeArea(
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.end,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const Spacer(),
             _buildDisplay(),
-            // _buildScientificTray(),
+
             SizedBox(
               height: MediaQuery.of(context).size.height * 0.55,
               child: _buildKeypad(),
@@ -102,7 +160,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
 
     return Container(
       margin: const EdgeInsets.fromLTRB(24.0, 24.0, 24.0, 12.0),
-      height: 140,
+      height: 150,
       decoration: BoxDecoration(
         borderRadius: outerRadius,
         color: theme.scaffoldBgColor,
@@ -137,7 +195,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                       Text(
                         'Result',
                         style: TextStyle(
-                          color: theme.displayTextColor.withAlpha(160),
+                          color: theme.displayTextColor,
                           fontSize: 12,
                           fontWeight: FontWeight.w500,
                           letterSpacing: 0.8,
@@ -159,18 +217,23 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                             ),
                             maxLines: 1,
                           ),
-                          Text(
-                            _logic.input,
-                            style: GoogleFonts.vt323(
-                              textStyle: TextStyle(
-                                color: theme.displayTextColor,
-                                fontSize: 46,
-                                fontWeight: FontWeight.w700,
-                                letterSpacing: 1.0,
+                          SizedBox(
+                            width: double.infinity,
+                            child: AutoSizeText(
+                              _logic.input,
+                              textAlign: TextAlign.right,
+                              style: GoogleFonts.vt323(
+                                textStyle: TextStyle(
+                                  color: theme.displayTextColor,
+                                  fontSize: 46,
+                                  fontWeight: FontWeight.w700,
+                                  letterSpacing: 1.0,
+                                ),
                               ),
+                              minFontSize: 24,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
                             ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
                           ),
                         ],
                       ),
@@ -193,48 +256,6 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
       ),
     );
   }
-
-  // Widget _buildScientificKey(String label) {
-  //   final theme =
-  //       Theme.of(context).extension<CalculatorTheme>() ?? CalculatorTheme.light;
-  //   return _buildKey(
-  //     label,
-  //     color: theme.operatorKeyColor,
-  //     width: 60,
-  //     height: 50,
-  //   );
-  // }
-
-  // Widget _buildScientificTray() {
-  //   final theme =
-  //       Theme.of(context).extension<CalculatorTheme>() ?? CalculatorTheme.light;
-  //   return SizeTransition(
-  //     sizeFactor: _expandAnimation,
-  //     child: Container(
-  //       margin: const EdgeInsets.symmetric(horizontal: 24.0),
-  //       padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 8.0),
-  //       decoration: BoxDecoration(
-  //         color: theme.scientificTrayBgColor,
-  //         borderRadius: BorderRadius.circular(8.0),
-  //       ),
-  //       width: double.infinity,
-  //       child: Wrap(
-  //         spacing: 12.0,
-  //         runSpacing: 12.0,
-  //         alignment: WrapAlignment.center,
-  //         children: [
-  //           _buildScientificKey('sin'),
-  //           _buildScientificKey('cos'),
-  //           _buildScientificKey('tan'),
-  //           _buildScientificKey('^'),
-  //           _buildScientificKey('sqrt'),
-  //           _buildScientificKey('('),
-  //           _buildScientificKey(')'),
-  //         ],
-  //       ),
-  //     ),
-  //   );
-  // }
 
   Widget _buildKeypad() {
     final theme =
@@ -280,15 +301,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                   ),
                 ),
                 const SizedBox(width: 12),
-                // Expanded(
-                //   child: _buildKey(
-                //     'EXP',
-                //     color: theme.operatorKeyColor,
-                //     onTap: _toggleExpand,
-                //     isExpandButton: true,
-                //   ),
-                // ),
-                // const SizedBox(width: 12),
+
                 Expanded(child: _buildKey('/', color: theme.operatorKeyColor)),
               ],
             ),
